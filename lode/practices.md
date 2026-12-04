@@ -2,8 +2,9 @@
 
 ## Skills
 
-- Each skill is a root-level directory whose `name` frontmatter equals the directory name, with a nonempty `description` and a top-level heading.
+- Each skill is a directory under `skills/` whose `name` frontmatter equals the directory name, with a nonempty `description` and a top-level heading.
 - A skill is self-contained. References and assets stay inside its directory.
+- `.claude-plugin/plugin.json` leaves `skills` unset, so Devin and Claude Code load the default `skills/` directory. Devin rejects a `./` path component in a manifest path and then installs no part of the plugin.
 - Instructions cover C#, F#, .NET libraries, and runtime contracts. They contain no repository history.
 - Skills preserve the target repository's SDK, package versions, language, test framework, and runner.
 - Skills distinguish input replay from scheduling control.
@@ -14,8 +15,8 @@
 
 | Command | Checks |
 |---|---|
-| `make validate` | `scripts/validate-skills.py`: frontmatter and headings of `*/SKILL.md` |
-| `make test` | `scripts/verify-examples.ps1`: C# and F# examples in `dotnet-feature-workload/assets/examples` pass and their deliberate defects fail |
+| `make validate` | `scripts/validate-skills.py`: frontmatter and headings of `skills/*/SKILL.md` |
+| `make test` | `scripts/verify-examples.ps1`: C# and F# examples in `skills/dotnet-feature-workload/assets/examples` pass and their deliberate defects fail |
 | `make test-evals` | fast harness tests: metrics, rubric, verdict rules |
 | `make validate-links` | lychee over all Markdown, with exclusions in `lychee.toml` |
 | `make validate-changelog` | changelog structure |

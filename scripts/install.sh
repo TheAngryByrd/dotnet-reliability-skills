@@ -15,14 +15,15 @@ install_links() {
 
   mkdir -p "$target_dir"
 
-  for skill_md in */SKILL.md; do
+  for skill_md in skills/*/SKILL.md; do
     if [[ ! -f "$skill_md" ]]; then
       continue
     fi
 
     skill_dir="${skill_md%/SKILL.md}"
-    ln -sfn "$repo_root/$skill_dir" "$target_dir/$skill_dir"
-    printf 'Linked %s -> %s\n' "$target_dir/$skill_dir" "$repo_root/$skill_dir"
+    skill_name="${skill_dir#skills/}"
+    ln -sfn "$repo_root/$skill_dir" "$target_dir/$skill_name"
+    printf 'Linked %s -> %s\n' "$target_dir/$skill_name" "$repo_root/$skill_dir"
   done
 }
 

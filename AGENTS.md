@@ -1,6 +1,6 @@
 # Repository guidelines
 
-Add root-level skill directories with matching `name` frontmatter and a nonempty `description`. Each `SKILL.md` needs a top-level heading.
+Add skill directories under `skills/` with matching `name` frontmatter and a nonempty `description`. Each `SKILL.md` needs a top-level heading.
 
 Keep each skill self-contained. References must remain usable when only that skill directory is installed.
 

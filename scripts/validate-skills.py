@@ -53,10 +53,10 @@ def validate_skill(skill_md: Path) -> list[str]:
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    skills = sorted(repo_root.glob("*/SKILL.md"))
+    skills = sorted(repo_root.glob("skills/*/SKILL.md"))
 
     if not skills:
-        print("ERROR: No skills found (expected */SKILL.md)", file=sys.stderr)
+        print("ERROR: No skills found (expected skills/*/SKILL.md)", file=sys.stderr)
         print("Validation failed: 1 error(s) across 0 skill(s).", file=sys.stderr)
         return 1
 
