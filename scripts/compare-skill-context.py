@@ -40,13 +40,25 @@ def list_paths(ref: str) -> list[str]:
 
 
 @cache
-def list_skills(ref: str) -> set[str]:
-    skills: set[str] = set()
+def list_skills(ref: str) -> dict[str, str]:
+    """Map each skill name to its directory. Older refs keep skills at the root."""
+    skills: dict[str, str] = {}
     for path in list_paths(ref):
         candidate = PurePosixPath(path)
-        if len(candidate.parts) == 2 and candidate.name == "SKILL.md":
-            skills.add(candidate.parts[0])
+        if candidate.name != "SKILL.md":
+            continue
+        if len(candidate.parts) == 3 and candidate.parts[0] == "skills":
+            skills[candidate.parts[1]] = str(candidate.parent)
+        elif len(candidate.parts) == 2:
+            skills[candidate.parts[0]] = candidate.parts[0]
     return skills
+
+
+def skill_name_for_path(path: str) -> str:
+    parts = PurePosixPath(path).parts
+    if len(parts) >= 3 and parts[0] == "skills":
+        return parts[1]
+    return parts[0]
 
 
 def read_file(ref: str, path: str) -> bytes:
@@ -55,7 +67,7 @@ def read_file(ref: str, path: str) -> bytes:
 
 @cache
 def get_references(ref: str, skill: str) -> list[str]:
-    prefix = f"{skill}/references/"
+    prefix = f"{list_skills(ref)[skill]}/references/"
     refs = [path for path in list_paths(ref) if path.startswith(prefix)]
     return sorted(path for path in refs if not path.endswith("/"))
 
@@ -66,7 +78,7 @@ def token_count(encoding, content: bytes) -> int:
 
 
 def count_skill(ref: str, skill: str, encoding) -> SkillCounts:
-    skill_md_path = f"{skill}/SKILL.md"
+    skill_md_path = f"{list_skills(ref)[skill]}/SKILL.md"
     skill_md = read_file(ref, skill_md_path)
     partial_tokens = token_count(encoding, skill_md)
     partial_bytes = len(skill_md)
@@ -89,14 +101,14 @@ def count_skill(ref: str, skill: str, encoding) -> SkillCounts:
 def changed_skills(base_ref: str, head_ref: str) -> list[str]:
     base_skills = list_skills(base_ref)
     head_skills = list_skills(head_ref)
-    known_skills = base_skills | head_skills
+    known_skills = base_skills.keys() | head_skills.keys()
 
     output = git("diff", "--name-only", f"{base_ref}...{head_ref}")
     changed = set()
     for path in output.splitlines():
         if not path:
             continue
-        skill = PurePosixPath(path).parts[0]
+        skill = skill_name_for_path(path)
         if skill in known_skills:
             changed.add(skill)
     return sorted(changed)

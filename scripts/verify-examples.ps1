@@ -1,5 +1,5 @@
 $ErrorActionPreference = 'Stop'
-$exampleRoot = Join-Path $PSScriptRoot '../dotnet-feature-workload/assets/examples'
+$exampleRoot = Join-Path $PSScriptRoot '../skills/dotnet-feature-workload/assets/examples'
 $projects = @('CSharp/CSharp.csproj', 'FSharp/FSharp.fsproj')
 
 foreach ($project in $projects) {

@@ -28,7 +28,7 @@ $PSNativeCommandUseErrorActionPreference = $false
 Import-Module (Join-Path $PSScriptRoot 'lib/Agents.psm1') -Force
 
 $repo = Split-Path $PSScriptRoot
-$skillDir = Join-Path $repo $Skill
+$skillDir = Join-Path $repo "skills/$Skill"
 $evalDir = Join-Path $PSScriptRoot $Skill
 $evalFile = Join-Path $evalDir 'evals.json'
 if (-not (Test-Path (Join-Path $skillDir 'SKILL.md'))) { throw "Skill not found: $skillDir" }
@@ -50,7 +50,7 @@ $cacheRoot = Join-Path $OutputRoot 'cache'
 New-Item -ItemType Directory -Force -Path $root, $cacheRoot | Out-Null
 $env:SKILL_EVAL_CACHE = $cacheRoot
 $skillRevision = (& git -C $repo rev-parse HEAD 2>$null | Select-Object -First 1)
-$skillDirty = [bool](& git -C $repo status --porcelain -- $Skill 2>$null)
+$skillDirty = [bool](& git -C $repo status --porcelain -- "skills/$Skill" 2>$null)
 
 [object[]]$contamination = @()
 if (-not $Isolate) { $contamination = @(Find-ConflictingSkills -Skill $Skill -Keywords @($spec.contaminationKeywords)) }

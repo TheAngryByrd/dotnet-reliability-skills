@@ -1,6 +1,6 @@
 # Contributing
 
-Add skills as `<skill-name>/SKILL.md` at the repository root. Keep references and assets inside each skill so individual installation works.
+Add skills as `skills/<skill-name>/SKILL.md`. Devin, Claude Code, and `npx skills` discover skills in `skills/`. Keep references and assets inside each skill so individual installation works.
 
 ## Required checks
 
