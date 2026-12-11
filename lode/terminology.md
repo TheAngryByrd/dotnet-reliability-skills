@@ -1,6 +1,6 @@
 # Terminology
 
-- skill - a directory under `skills/` with `SKILL.md` that an agent loads for one kind of task.
+- skill - a directory under `plugins/dotnet-reliability-skills/skills/` with `SKILL.md` that an agent loads for one kind of task.
 - property - an observable contract that a test or workload checks, such as "requireTrue returns Ok only for true".
 - property catalog - an evidence-backed list of properties from `dotnet-reliability-research`.
 - workload - test code that drives production calls and checks properties, often with generated inputs.

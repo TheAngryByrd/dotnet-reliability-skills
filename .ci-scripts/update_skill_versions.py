@@ -36,8 +36,10 @@ def _read_changelog_date() -> str:
 
 
 def _find_skills() -> list[Path]:
-    """Find all SKILL.md files under skills/."""
-    skills = sorted(REPO_ROOT.glob("skills/*/SKILL.md"))
+    """Find all SKILL.md files in the plugin's skills directory."""
+    skills = sorted(
+        REPO_ROOT.glob("plugins/dotnet-reliability-skills/skills/*/SKILL.md")
+    )
     if not skills:
         print("ERROR: no SKILL.md files found", file=sys.stderr)
         sys.exit(1)
