@@ -4,7 +4,7 @@
 
 - Each skill is a directory under `plugins/dotnet-reliability-skills/skills/` whose `name` frontmatter equals the directory name, with a nonempty `description` and a top-level heading.
 - A skill is self-contained. References and assets stay inside its directory.
-- Install the Devin plugin from `plugins/dotnet-reliability-skills/` so the repository's `AGENTS.md` does not load with the plugin. The Devin and Claude Code manifests in that directory use the default `skills/` path.
+- Install the Devin plugin from `plugins/dotnet-reliability-skills/` so the repository's `AGENTS.md` does not load with the plugin. The Claude Code and Codex marketplaces point to the same directory. All three plugins load skills from its `skills/` directory.
 - Instructions cover C#, F#, .NET libraries, and runtime contracts. They contain no repository history.
 - Skills preserve the target repository's SDK, package versions, language, test framework, and runner.
 - Skills distinguish input replay from scheduling control.

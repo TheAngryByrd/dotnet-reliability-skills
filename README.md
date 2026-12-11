@@ -24,6 +24,8 @@ The skills use existing .NET libraries and repository conventions. They do not r
 
 ## Install
 
+### Install in Devin
+
 ```sh
 devin plugins install TheAngryByrd/dotnet-reliability-skills#plugins/dotnet-reliability-skills
 ```
@@ -37,7 +39,21 @@ Remove the existing repository-root plugin first. Devin rejects duplicate plugin
 Run `devin plugins install TheAngryByrd/dotnet-reliability-skills#plugins/dotnet-reliability-skills`. Start a new session and check that the skills appear.
 For organization or other managed installs, replace the root source with the subdirectory source in Devin Customize.
 
-To install with the skills CLI:
+### Install in Claude Code
+
+```sh
+claude plugin marketplace add TheAngryByrd/dotnet-reliability-skills
+claude plugin install dotnet-reliability-skills@dotnet-reliability-skills
+```
+
+### Install in Codex
+
+```sh
+codex plugin marketplace add TheAngryByrd/dotnet-reliability-skills
+codex plugin add dotnet-reliability-skills@dotnet-reliability-skills
+```
+
+### Install with the skills CLI
 
 ```sh
 npx skills add TheAngryByrd/dotnet-reliability-skills
