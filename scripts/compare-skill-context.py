@@ -15,6 +15,7 @@ from typing import Iterable
 import tiktoken
 
 COMMENT_MARKER = "<!-- skill-context-report -->"
+SKILL_ROOTS = (("plugins", "dotnet-reliability-skills", "skills"), ("skills",), ())
 
 
 @dataclass(frozen=True)
@@ -41,24 +42,28 @@ def list_paths(ref: str) -> list[str]:
 
 @cache
 def list_skills(ref: str) -> dict[str, str]:
-    """Map each skill name to its directory. Older refs keep skills at the root."""
+    """Map each skill name to its directory across current and historical layouts."""
     skills: dict[str, str] = {}
     for path in list_paths(ref):
         candidate = PurePosixPath(path)
         if candidate.name != "SKILL.md":
             continue
-        if len(candidate.parts) == 3 and candidate.parts[0] == "skills":
-            skills[candidate.parts[1]] = str(candidate.parent)
-        elif len(candidate.parts) == 2:
-            skills[candidate.parts[0]] = candidate.parts[0]
+        for root in SKILL_ROOTS:
+            if (
+                len(candidate.parts) == len(root) + 2
+                and candidate.parts[: len(root)] == root
+            ):
+                skills[candidate.parent.name] = str(candidate.parent)
+                break
     return skills
 
 
 def skill_name_for_path(path: str) -> str:
     parts = PurePosixPath(path).parts
-    if len(parts) >= 3 and parts[0] == "skills":
-        return parts[1]
-    return parts[0]
+    for root in SKILL_ROOTS:
+        if len(parts) > len(root) and parts[: len(root)] == root:
+            return parts[len(root)]
+    return ""
 
 
 def read_file(ref: str, path: str) -> bytes:

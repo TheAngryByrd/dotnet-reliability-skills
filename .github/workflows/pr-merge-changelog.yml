@@ -75,7 +75,7 @@ jobs:
         env:
           NUMBER: ${{ steps.pr.outputs.number }}
         run: |
-          git add skills/*/SKILL.md
+          git add plugins/dotnet-reliability-skills/skills/*/SKILL.md
           if git diff --cached --quiet; then
             echo "No skill version changes to commit"
             exit 0

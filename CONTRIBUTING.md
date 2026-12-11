@@ -1,6 +1,6 @@
 # Contributing
 
-Add skills as `skills/<skill-name>/SKILL.md`. Devin, Claude Code, and `npx skills` discover skills in `skills/`. Keep references and assets inside each skill so individual installation works.
+Add skills as `plugins/dotnet-reliability-skills/skills/<skill-name>/SKILL.md`. Devin, Claude Code, and `npx skills` discover skills in `plugins/dotnet-reliability-skills/skills/`. Keep references and assets inside each skill so individual installation works.
 
 ## Required checks
 

@@ -2,5 +2,5 @@
   "name": "dotnet-reliability-skills",
   "owner": { "name": "TheAngryByrd" },
   "metadata": { "description": "C# and F# reliability testing skills for .NET" },
-  "plugins": [{ "name": "dotnet-reliability-skills", "source": "./" }]
+  "plugins": [{ "name": "dotnet-reliability-skills", "source": "./plugins/dotnet-reliability-skills" }]
 }

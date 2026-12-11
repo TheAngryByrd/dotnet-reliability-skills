@@ -15,13 +15,13 @@ install_links() {
 
   mkdir -p "$target_dir"
 
-  for skill_md in skills/*/SKILL.md; do
+  for skill_md in plugins/dotnet-reliability-skills/skills/*/SKILL.md; do
     if [[ ! -f "$skill_md" ]]; then
       continue
     fi
 
     skill_dir="${skill_md%/SKILL.md}"
-    skill_name="${skill_dir#skills/}"
+    skill_name="${skill_dir##*/}"
     ln -sfn "$repo_root/$skill_dir" "$target_dir/$skill_name"
     printf 'Linked %s -> %s\n' "$target_dir/$skill_name" "$repo_root/$skill_dir"
   done

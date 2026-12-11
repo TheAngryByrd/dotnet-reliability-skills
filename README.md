@@ -8,21 +8,30 @@ The skills use existing .NET libraries and repository conventions. They do not r
 
 | Skill | Purpose |
 | --- | --- |
-| [dotnet-review-inputs](skills/dotnet-review-inputs/SKILL.md) | Review generator distributions, shrinking, state, and timing |
-| [dotnet-reliability-research](skills/dotnet-reliability-research/SKILL.md) | Discover concrete properties and select suitable test methods |
-| [dotnet-feature-workload](skills/dotnet-feature-workload/SKILL.md) | Build a workload for one feature |
-| [dotnet-workload](skills/dotnet-workload/SKILL.md) | Implement a property from an existing catalog |
-| [dotnet-coyote](skills/dotnet-coyote/SKILL.md) | Explore .NET task schedules and replay a race in compiled code |
-| [dotnet-fstar](skills/dotnet-fstar/SKILL.md) | Prove a contract in F* and call the extracted function from F# |
-| [dotnet-mutation-testing](skills/dotnet-mutation-testing/SKILL.md) | Check whether realistic defects are detected |
-| [dotnet-test-setup](skills/dotnet-test-setup/SKILL.md) | Prepare local hosts and real dependencies |
-| [dotnet-test-setup-k8s](skills/dotnet-test-setup-k8s/SKILL.md) | Prepare a scoped Kubernetes test environment |
-| [dotnet-test-audit](skills/dotnet-test-audit/SKILL.md) | Audit test value and preserve contracts during cleanup |
-| [dotnet-test-triage](skills/dotnet-test-triage/SKILL.md) | Investigate failures using runtime evidence |
-| [dotnet-library-documentation](skills/dotnet-library-documentation/SKILL.md) | Verify version-specific APIs and runtime contracts |
-| [dotnet-skills-feedback](skills/dotnet-skills-feedback/SKILL.md) | Prepare a reviewable issue for this repository |
+| [dotnet-review-inputs](plugins/dotnet-reliability-skills/skills/dotnet-review-inputs/SKILL.md) | Review generator distributions, shrinking, state, and timing |
+| [dotnet-reliability-research](plugins/dotnet-reliability-skills/skills/dotnet-reliability-research/SKILL.md) | Discover concrete properties and select suitable test methods |
+| [dotnet-feature-workload](plugins/dotnet-reliability-skills/skills/dotnet-feature-workload/SKILL.md) | Build a workload for one feature |
+| [dotnet-workload](plugins/dotnet-reliability-skills/skills/dotnet-workload/SKILL.md) | Implement a property from an existing catalog |
+| [dotnet-coyote](plugins/dotnet-reliability-skills/skills/dotnet-coyote/SKILL.md) | Explore .NET task schedules and replay a race in compiled code |
+| [dotnet-fstar](plugins/dotnet-reliability-skills/skills/dotnet-fstar/SKILL.md) | Prove a contract in F* and call the extracted function from F# |
+| [dotnet-mutation-testing](plugins/dotnet-reliability-skills/skills/dotnet-mutation-testing/SKILL.md) | Check whether realistic defects are detected |
+| [dotnet-test-setup](plugins/dotnet-reliability-skills/skills/dotnet-test-setup/SKILL.md) | Prepare local hosts and real dependencies |
+| [dotnet-test-setup-k8s](plugins/dotnet-reliability-skills/skills/dotnet-test-setup-k8s/SKILL.md) | Prepare a scoped Kubernetes test environment |
+| [dotnet-test-audit](plugins/dotnet-reliability-skills/skills/dotnet-test-audit/SKILL.md) | Audit test value and preserve contracts during cleanup |
+| [dotnet-test-triage](plugins/dotnet-reliability-skills/skills/dotnet-test-triage/SKILL.md) | Investigate failures using runtime evidence |
+| [dotnet-library-documentation](plugins/dotnet-reliability-skills/skills/dotnet-library-documentation/SKILL.md) | Verify version-specific APIs and runtime contracts |
+| [dotnet-skills-feedback](plugins/dotnet-reliability-skills/skills/dotnet-skills-feedback/SKILL.md) | Prepare a reviewable issue for this repository |
 
 ## Install
+
+```sh
+devin plugins install TheAngryByrd/dotnet-reliability-skills#plugins/dotnet-reliability-skills
+```
+
+In Devin Customize, add the repository `TheAngryByrd/dotnet-reliability-skills` with subdirectory `plugins/dotnet-reliability-skills`.
+The subdirectory contains the skills, not the repository instructions.
+
+To install with the skills CLI:
 
 ```sh
 npx skills add TheAngryByrd/dotnet-reliability-skills
@@ -65,7 +74,7 @@ python scripts/validate-skills.py
 pwsh -NoProfile -File scripts/verify-examples.ps1
 ```
 
-The executable [C# and F# examples](skills/dotnet-feature-workload/assets/examples/README.md) check FsCheck APIs, timer boundaries, and wait-timeout behavior. Their deliberate boundary defects must fail.
+The executable [C# and F# examples](plugins/dotnet-reliability-skills/skills/dotnet-feature-workload/assets/examples/README.md) check FsCheck APIs, timer boundaries, and wait-timeout behavior. Their deliberate boundary defects must fail.
 
 These checks validate structure and examples. They do not certify every library integration or guarantee an agent's decisions.
 

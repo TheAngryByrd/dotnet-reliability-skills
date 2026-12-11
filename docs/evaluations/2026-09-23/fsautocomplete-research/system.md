@@ -13,7 +13,7 @@ Execution scope is read-only source inspection and environment inventory. No bui
 - Source checkout: isolated fresh checkout at the pinned revision.
 - Source dirty state: clean before and after inspection.
 - Skill: `dotnet-reliability-research`, revision `0e4e2df532eaff581ac2d931a45bcf3f1294a770`.
-- Skill source: [SKILL.md](../../../../skills/dotnet-reliability-research/SKILL.md). The revision identifies the applied instructions.
+- Skill source: [SKILL.md](../../../../plugins/dotnet-reliability-skills/skills/dotnet-reliability-research/SKILL.md). The revision identifies the applied instructions.
 - Output location follows the explicit evaluation assignment.
 - Prior evaluation reports were not read or used as evidence.
 
