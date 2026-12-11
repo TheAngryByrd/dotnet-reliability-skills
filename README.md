@@ -31,6 +31,12 @@ devin plugins install TheAngryByrd/dotnet-reliability-skills#plugins/dotnet-reli
 In Devin Customize, add the repository `TheAngryByrd/dotnet-reliability-skills` with subdirectory `plugins/dotnet-reliability-skills`.
 The subdirectory contains the skills, not the repository instructions.
 
+**Upgrade from a repository-root install**
+
+Remove the existing repository-root plugin first. Devin rejects duplicate plugin names.
+Run `devin plugins install TheAngryByrd/dotnet-reliability-skills#plugins/dotnet-reliability-skills`. Start a new session and check that the skills appear.
+For organization or other managed installs, replace the root source with the subdirectory source in Devin Customize.
+
 To install with the skills CLI:
 
 ```sh
